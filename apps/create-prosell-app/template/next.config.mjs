@@ -13,6 +13,9 @@ const nextConfig = {
   // 필요 시 여기에 images.remotePatterns 를 추가하세요.
 
   // swiper 는 ESM-only 패키지 → Next(webpack)가 swiper/react 등을 해석하려면 transpilePackages 필요.
+  // Next 16.5 의 next dev 가 프로젝트 루트에 AGENTS.md(에이전트 안내 · 업그레이드 알림)를 만들지 않게 끈다. Next 업그레이드는 infra 의 docs/upgrade/NEXTJS-UPGRADE.md 절차로 한다.
+  agentRules: false,
+  experimental: {agentUpgrade: false},
   transpilePackages: ["swiper"],
 
   ...(devOrigins.length ? { allowedDevOrigins: devOrigins } : {}),

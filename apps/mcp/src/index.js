@@ -59,11 +59,11 @@ import { runLogin } from "./login.js";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 
-// 명세는 공식 guide 사이트가 정적 서빙한다(/openapi.json, /llms.txt).
-// PROSELL_SPEC_BASE 로 재정의(로컬 dev: http://localhost:3001). 미설정 시 공식 도메인.
+// 명세는 개발자 센터(apps/developers)가 정적 서빙한다 — ai.prosell.kr 의 /openapi.json, /llms.txt(developers.prosell.kr 에선 /spec/llms.txt).
+// PROSELL_SPEC_BASE 로 재정의(로컬 dev: http://localhost:3001 — 이때 llms.txt 는 spec/llms.txt 에 있으니 아래 폴백 경로 참고). 미설정 시 공식 도메인.
 const SPEC_BASE = (process.env.PROSELL_SPEC_BASE || "https://ai.prosell.kr").replace(/\/$/, "");
 
-// 중앙 fetch → 실패 시 레포 내 guide/public 로 폴백(개발용). npm 배포본에선 fetch 만 동작.
+// 중앙 fetch → 실패 시 레포 내 developers/public 로 폴백(개발용). npm 배포본에선 fetch 만 동작.
 async function specFile(rel) {
   try {
     const res = await fetch(`${SPEC_BASE}/${rel}`);
@@ -72,7 +72,8 @@ async function specFile(rel) {
     /* 네트워크 실패 → 로컬 폴백 */
   }
   try {
-    return readFileSync(join(__dir, "..", "..", "guide", "public", rel), "utf8");
+    const local = rel === "llms.txt" ? join("spec", rel) : rel;
+    return readFileSync(join(__dir, "..", "..", "developers", "public", local), "utf8");
   } catch (e) {
     return `# (명세를 읽을 수 없음: ${rel})\n# SPEC_BASE=${SPEC_BASE} / ${e.message}`;
   }

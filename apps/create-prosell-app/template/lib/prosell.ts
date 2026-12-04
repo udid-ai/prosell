@@ -1721,6 +1721,7 @@ export type CheckoutSession = {
     point_used?: number;          // 세션에 저장된 사용 적립금
     deposit_point?: number;       // 구매 적립예정
     point_allow?: number;         // 적립금 사용 가능(0=포인트 사용불가 상품 포함 → 입력란 숨김). 레거시 is_point 가드
+    point_enabled?: number;       // 적립금 결제 사용(pay900 + setup_point order_point 활성). 0=포인트 영역 숨김
     // 적립금 사용 조건(레거시 pay900_*). 0 = 제한 없음.
     point_order_min?: number;     // 판매가 합계(item_price) 이 값 이상이어야 사용 가능
     point_min?: number;           // 1회 최소 사용 포인트

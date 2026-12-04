@@ -7,8 +7,8 @@ Prosell 쇼핑몰 MCP 서버. 이용자 PC에서 실행되며, AI(예: Claude)�
 ## 노출하는 것
 
 - **resources** — API 명세(병합 OpenAPI) + AI 가이드(llms.txt). AI 가 읽어 API 형태를 파악.
-  공식 guide 사이트가 서빙하는 `/openapi.json`·`/llms.txt` 를 fetch 한다.
-  `PROSELL_SPEC_BASE` 로 출처 지정(로컬 dev: `http://localhost:3001`).
+  개발자 센터(apps/developers, ai.prosell.kr)가 서빙하는 `/openapi.json`·`/llms.txt` 를 fetch 한다.
+  `PROSELL_SPEC_BASE` 로 출처 지정(로컬 dev: `http://localhost:3001` — 로컬은 `/spec/llms.txt` 라 fetch 실패 시 레포 폴백을 탄다).
 - **tools**
   - `status` — 쇼핑몰 URL / 연결(자격증명) / 로그인 상태
   - `connect` — 운영자 동의로 OAuth 앱 자동 등록 → 자격증명 저장 (복붙 불필요)

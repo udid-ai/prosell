@@ -255,10 +255,12 @@ export default function OrderClient() {
   //  ① 포인트 사용불가 상품이 1개라도 포함되면 불가(point_allow=0)
   //  ② 판매가 합계가 pay900_order 미만이면 불가
   //  ③ 보유 적립금이 pay900_min 미만이면 불가(최소 사용액도 못 채움)
+  //  ⓪ 적립금 결제 미사용(pay900=0) 또는 주문 차감(setup_point order_point) 비활성이면 영역 자체를 숨김(point_enabled=0)
+  const pointEnabled = (session?.summary.point_enabled ?? 1) !== 0;
   const pointAllowProduct = (session?.summary.point_allow ?? 1) !== 0;
   const orderMinOk = pointOrderMin <= 0 || itemPrice >= pointOrderMin;
   const balanceMinOk = pointMinUse <= 0 || point >= pointMinUse;
-  const pointAllow = pointAllowProduct && orderMinOk && balanceMinOk;
+  const pointAllow = pointEnabled && pointAllowProduct && orderMinOk && balanceMinOk;
 
   // 사용 가능한 적립금 = min(보유, 결제금액, 최대 사용한도). 입력값은 이 범위로 클램프.
   const pointMax = pointAllow ? Math.min(point, total, pointMaxUse > 0 ? pointMaxUse : Infinity) : 0;
@@ -750,7 +752,7 @@ export default function OrderClient() {
                     );
                   })}
                   {/* 적립금 사용 불가 사유 안내(레거시 is_point 가드) — 상품/판매가/보유 순으로 판정 */}
-                  {point > 0 && !pointAllow && (
+                  {point > 0 && pointEnabled && !pointAllow && (
                     <div className={`${rowCls} flex-wrap`}>
                       <span className={labelCls}>포인트</span>
                       <span className="text-[13px] text-sub">

@@ -1,7 +1,7 @@
 # MCP 원격 게이트웨이 배포 (ai.prosell.kr)
 
 중앙 원격 MCP 게이트웨이(`src/gateway.js` + `src/oauth.js`)를 `ai.prosell.kr` 에 올리는 절차.
-**guide 와 동일한 블루-그린 방식**(`apps/deploy-guide.sh` 컨벤션)으로 `apps/deploy-gateway.sh` 가
+**guide 와 동일한 블루-그린 방식**(`apps/deploy-developers.sh` 컨벤션)으로 `apps/deploy-gateway.sh` 가
 무중단 배포한다. **게이트웨이 전용 경로만** nginx 로 라우팅한다. 설계 배경: [REMOTE_MCP_DESIGN.md](REMOTE_MCP_DESIGN.md).
 
 > 전제: `ai.prosell.kr` 는 호스트 nginx + PM2 로 guide 를 서빙 중(도커 쇼핑몰 백엔드와 별개).
